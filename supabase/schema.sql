@@ -3,7 +3,7 @@
 -- only that user can read or write their rows. server_updated_at is set here, for sync.
 
 create or replace function public.set_server_updated_at() returns trigger
-language plpgsql as $$ begin new.server_updated_at = now(); return new; end $$;
+language plpgsql set search_path = '' as $$ begin new.server_updated_at = now(); return new; end $$;
 
 create table if not exists public.days (
   user_id uuid not null default auth.uid() references auth.users on delete cascade,
