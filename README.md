@@ -30,7 +30,7 @@ npm run dev
 npm test
 ```
 
-Without a `.env` file, the app works on one device only and sync is turned off.
+The Supabase project address and its publishable key are built into `src/lib/supabase.ts`. That key is safe to publish, because row-level security protects the data. `VITE_SUPABASE_URL` / `VITE_SUPABASE_KEY` override them, for example to point at another project.
 
 ## Set up sync (Supabase)
 
@@ -53,7 +53,7 @@ The free tier pauses a project after 7 days without use. Logging daily keeps it 
 
 1. Push this folder to a private GitHub repo.
 2. Go to vercel.com → Add New → Project → import the repo. The framework preset is **Vite**: build command `npm run build`, output folder `dist`.
-3. **Settings → Environment Variables** (all environments):
+3. **Settings → Environment Variables** (optional: only to use a different Supabase project):
 
    | Name | Value |
    |---|---|
