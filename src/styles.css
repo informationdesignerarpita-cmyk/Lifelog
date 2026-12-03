@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+
+/* Palette A: Garnet. Light by default, dark follows the phone setting. */
+:root {
+  --bg: #faf6f4;
+  --surface: #ffffff;
+  --ink: #2a0f16;
+  --muted: #6e5359;
+  --primary: #9e1b3c;
+  --btn: #9e1b3c;
+  --btn-ink: #ffffff;
+  --line: #e3ccd2;
+  --petal-outer: #c23a5c;
+  --petal-mid: #a8264a;
+  --petal-inner: #7a1230;
+  --petal-edge: #5e0d24;
+  --stem: #4a5e3f;
+  --empty: #d9c8cc;
+  --heat-0: #ede4e6;
+  --heat-1: #e7a3b3;
+  --heat-2: #cf5677;
+  --heat-3: #a8264a;
+  --heat-4: #6e0f28;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #140a0d;
+    --surface: #22121a;
+    --ink: #f6e9ec;
+    --muted: #b79aa2;
+    --primary: #ec5578;
+    --btn: #c9264e;
+    --btn-ink: #ffffff;
+    --line: #4a2633;
+    --petal-outer: #f06a8c;
+    --petal-mid: #d8365e;
+    --petal-inner: #a81f44;
+    --petal-edge: #6e0f28;
+    --stem: #5f7a52;
+    --empty: #3c2830;
+    --heat-0: #2a1a20;
+    --heat-1: #5c1a2f;
+    --heat-2: #8f2343;
+    --heat-3: #c9325a;
+    --heat-4: #f06a8c;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-btn: var(--btn);
+  --color-btn-ink: var(--btn-ink);
+  --color-line: var(--line);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+button {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+@layer components {
+.card {
+  @apply bg-surface rounded-2xl p-4;
+}
+.btn {
+  @apply bg-btn text-btn-ink rounded-xl min-h-12 px-4 text-base font-medium active:scale-95 transition-transform disabled:opacity-40;
+}
+.btn-line {
+  @apply border-2 border-line text-primary rounded-xl min-h-12 px-4 text-base font-medium active:scale-95 transition-transform disabled:opacity-40;
+}
+.field {
+  @apply w-full bg-bg border-2 border-line rounded-xl min-h-12 px-3 text-base text-ink outline-none focus:border-primary;
+}
+.label {
+  @apply block text-sm text-muted mb-1;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
